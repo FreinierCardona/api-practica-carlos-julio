@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Productos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./page/styles/styles.css">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary-custom shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">🚀 Inventario Pro</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto nav-pills" id="crudTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="consultar-tab" data-bs-toggle="pill" data-bs-target="#consultar" type="button" role="tab">Consultar</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="crear-tab" data-bs-toggle="pill" data-bs-target="#crear" type="button" role="tab">Crear</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="actualizar-tab" data-bs-toggle="pill" data-bs-target="#actualizar" type="button" role="tab">Actualizar</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="eliminar-tab" data-bs-toggle="pill" data-bs-target="#eliminar" type="button" role="tab">Eliminar</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-body p-5 tab-content" id="crudTabsContent">
+                
+                <div class="tab-pane fade show active" id="consultar" role="tabpanel">
+                    <h3 class="mb-4 fw-semibold text-secondary">Consultar Productos</h3>
+                    <div class="input-group mb-4">
+                        <input type="text" id="searchQuery" class="form-control form-control-lg" placeholder="Buscar por ID o Título...">
+                        <button class="btn btn-primary px-4" onclick="searchProducts()">Buscar</button>
+                        <button class="btn btn-outline-secondary px-4" onclick="getAllProducts()">Ver Todos</button>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="crear" role="tabpanel">
+                    <h3 class="mb-4 fw-semibold text-secondary">Añadir Nuevo Producto</h3>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <input type="text" id="createTitle" class="form-control form-control-lg" placeholder="Título del producto">
+                        </div>
+                        <div class="col-md-6">
+                            <input type="number" id="createPrice" class="form-control form-control-lg" placeholder="Precio ($)">
+                        </div>
+                        <div class="col-12 mt-4">
+                            <button class="btn btn-success btn-lg w-100 shadow-sm" onclick="createProduct()">Guardar Producto</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="actualizar" role="tabpanel">
+                    <h3 class="mb-4 fw-semibold text-secondary">Actualizar Producto</h3>
+                    <div class="input-group mb-4">
+                        <input type="text" id="updateSearchId" class="form-control" placeholder="ID del producto a actualizar">
+                        <button class="btn btn-info text-white" onclick="loadProductForUpdate()">Cargar Datos</button>
+                    </div>
+                    <div class="row g-3" id="updateFormSection" style="display: none;">
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Título</label>
+                            <input type="text" id="updateTitle" class="form-control form-control-lg">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Precio</label>
+                            <input type="number" id="updatePrice" class="form-control form-control-lg">
+                        </div>
+                        <div class="col-12 mt-4">
+                            <button class="btn btn-warning btn-lg w-100 shadow-sm text-white" onclick="updateProduct()">Actualizar Cambios</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="eliminar" role="tabpanel">
+                    <h3 class="mb-4 fw-semibold text-danger">Eliminar Producto</h3>
+                    <p class="text-muted">Busca el producto por ID o Título para eliminarlo del sistema.</p>
+                    <div class="input-group mb-4">
+                        <input type="text" id="deleteQuery" class="form-control form-control-lg" placeholder="Ingresa ID o Título a eliminar">
+                        <button class="btn btn-danger px-4" onclick="deleteProduct()">Eliminar Definitivamente</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="mt-5 mb-5">
+            <div class="table-responsive rounded-3 shadow-sm">
+                <table class="table table-hover table-borderless align-middle bg-white mb-0">
+                    <thead class="bg-light text-secondary">
+                        <tr>
+                            <th class="py-3 px-4">ID</th>
+                            <th class="py-3 px-4">Título</th>
+                            <th class="py-3 px-4">Precio</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="./page/js_view/const.js"></script>
+    <script src="./page/js_view/api.js"></script>
+    <script src="./page/js_view/utils.js"></script>
+    <script src="./page/js_view/products.js"></script>
+</body>
+</html>
